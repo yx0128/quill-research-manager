@@ -178,7 +178,7 @@ npm run typecheck
 npm test                       # 31
 npm run build
 NODE_ENV=production npm start  # background
-npm run smoke                  # 11/11
+npm run smoke                  # 13/13
 ```
 
 Then screenshots with Chrome headless (mock keychain, throwaway profile):
@@ -255,7 +255,7 @@ git -c credential.helper= \
 ```bash
 npm run build:pages          # VITE_STATIC_DEMO=true, base /quill-research-manager/
 npm run preview:pages        # http://localhost:4173/quill-research-manager/
-QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke   # 12/12
+QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke   # 14/14
 ```
 
 Enable Pages with GitHub Actions as the source:
@@ -312,7 +312,7 @@ Package the process as `quill-research-manager-builder`:
 
 - [ ] App repo public, default branch `main`, working tree clean.
 - [ ] CI green (typecheck + 31 tests + build).
-- [ ] Browser smoke 11/11 against the production build.
+- [ ] Browser smoke 13/13 against the production build.
 - [ ] Screenshots current; README links resolve.
 - [ ] STATE.md filled with measured metrics; credits present.
 - [ ] Skill installed locally and published to a second repo.

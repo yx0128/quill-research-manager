@@ -13,8 +13,8 @@
 | Strict typecheck | `npm run typecheck` | clean |
 | Unit/integration (Vitest) | `npm test` | **31 / 31 passing** |
 | Production build | `npm run build` | Vite 5.4.21, 1606 modules, 272.60 KB JS / 54.43 KB CSS |
-| Browser smoke (Chrome CDP) | `npm run smoke` | **11 / 11 assertions passing** |
-| Pages demo smoke | `QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke` | **12 / 12 assertions passing** |
+| Browser smoke (Chrome CDP) | `npm run smoke` | **13 / 13 assertions passing** |
+| Pages demo smoke | `QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke` | **14 / 14 assertions passing** |
 
 ### Vitest breakdown
 
@@ -36,15 +36,17 @@ dedicated DevTools port. It drives the real UI and cleans up by DOI.
 
 1. Papers view renders the seeded library.
 2. Style selector changes between designs and persists the choice.
-3. All three designs appear in the selector.
-4. Global search narrows to the jagged-frontier paper.
-5. Add-paper modal saves and closes.
-6. Quote editor saves and renders the quote in the detail drawer.
-7. Detail drawer exposes APA, IEEE, and BibTeX citations.
-8. Quotes feed includes the new quote.
-9. Literature matrix lists the new paper with methodology.
-10. Delete removes the paper and returns to the library.
-11. Cleanup leaves the library at its baseline size.
+3. Editorial workspace content scrolls.
+4. Editorial Fetch button stays inside its bar on hover.
+5. All three designs appear in the selector.
+6. Global search narrows to the jagged-frontier paper.
+7. Add-paper modal saves and closes.
+8. Quote editor saves and renders the quote in the detail drawer.
+9. Detail drawer exposes APA, IEEE, and BibTeX citations.
+10. Quotes feed includes the new quote.
+11. Literature matrix lists the new paper with methodology.
+12. Delete removes the paper and returns to the library.
+13. Cleanup leaves the library at its baseline size.
 
 Run it against a production server:
 

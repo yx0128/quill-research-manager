@@ -308,12 +308,12 @@ export function PaperDetail({
 
   return (
     <div
-      className="fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-[1px]"
+      className="paper-detail-backdrop fixed inset-0 z-40 flex justify-end bg-black/30 backdrop-blur-[1px]"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      <div className="flex h-full w-full max-w-3xl flex-col bg-paper shadow-float">
+      <div className="paper-detail-panel flex h-full w-full max-w-3xl flex-col bg-paper shadow-float">
         <header className="sticky top-0 z-10 flex items-center gap-2 border-b border-line bg-paper/95 px-4 py-2.5 backdrop-blur">
           <button className="btn btn-ghost btn-sm gap-1.5" onClick={onClose}>
             <ArrowLeft size={14} /> Library

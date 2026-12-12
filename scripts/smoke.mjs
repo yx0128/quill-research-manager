@@ -267,6 +267,32 @@ try {
       `document.documentElement.dataset.designStyle === 'margin' && localStorage.getItem('quill-design-style') === 'margin'`,
     ),
   );
+  await run(`
+    const main = document.querySelector('main.workspace-main');
+    main.scrollTop = main.scrollHeight;
+    await window.__q.sleep(50);
+  `);
+  check(
+    'Editorial workspace content scrolls',
+    await evaluate(
+      `(() => { const main = document.querySelector('main.workspace-main'); return main.scrollHeight > main.clientHeight && main.scrollTop > 0; })()`,
+    ),
+  );
+  const fetchButton = await evaluate(
+    `(() => { const button = document.querySelector('.topbar-shell form button[type="submit"]'); const rect = button.getBoundingClientRect(); return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }; })()`,
+  );
+  await send('Input.dispatchMouseEvent', {
+    type: 'mouseMoved',
+    x: fetchButton.x,
+    y: fetchButton.y,
+  });
+  await new Promise((resolve) => setTimeout(resolve, 50));
+  check(
+    'Editorial Fetch button stays within its bar on hover',
+    await evaluate(
+      `(() => { const form = document.querySelector('.topbar-shell form'); const button = form.querySelector('button[type="submit"]'); const input = form.querySelector('input'); const formRect = form.getBoundingClientRect(); const buttonRect = button.getBoundingClientRect(); const inputRect = input.getBoundingClientRect(); const buttonCenter = buttonRect.top + buttonRect.height / 2; const inputCenter = inputRect.top + inputRect.height / 2; return buttonRect.top >= formRect.top && buttonRect.bottom <= formRect.bottom && Math.abs(buttonCenter - inputCenter) < 2; })()`,
+    ),
+  );
   check(
     'all three design choices are available',
     (await evaluate(

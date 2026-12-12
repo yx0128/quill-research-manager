@@ -190,7 +190,7 @@ npm run typecheck    # strict TypeScript, no emit
 npm run test         # 31 Vitest tests (storage, citations, extraction, API)
 npm run build        # typecheck + production bundle
 npm run start        # serve dist + API in production mode
-npm run smoke        # 11 headless-browser assertions (server must be running)
+npm run smoke        # 13 headless-browser assertions (server must be running)
 npm run seed         # ensure data dirs + CSVs exist
 ```
 

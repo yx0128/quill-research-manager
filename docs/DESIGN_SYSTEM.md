@@ -7,7 +7,7 @@ underlying research data or workflows.
 
 | Style | Visual character | Layout |
 | --- | --- | --- |
-| **Editorial** | Ivory, ink, and restrained terracotta; oversized editorial serif. | Horizontal masthead, generous two-column paper collection, print-like cards. |
+| **Editorial** | Warm ivory, high-contrast ink, and restrained terracotta; expressive but readable serif. | Horizontal masthead, three-column paper collection on wide screens, quiet print-inspired cards. |
 | **Modernist** | Graphite, steel, and signal amber; heavy sans display and compact labels. | Narrow icon rail, dense instrument-panel cards, high-contrast hierarchy. |
 | **Analog** | Parchment, pencil blue, and ruled-paper texture; italic book serif. | Notebook sidebar, lined surfaces, annotated reading cards. |
 
@@ -22,10 +22,10 @@ dark counterpart.
 | --- | --- | --- | --- |
 | Token | Editorial | Modernist | Analog | Use |
 | --- | --- | --- | --- | --- |
-| `--paper` | `#FAF8F3` | `#F5F7FA` | `#F0EADC` | Workspace canvas |
-| `--surface` | `#FFFDF9` | `#FFFFFF` | `#FBF6E9` | Cards and fields |
-| `--ink` | `#25251F` | `#191F28` | `#352D24` | Primary text |
-| `--accent` | `#B34F38` | `#C0891B` | `#476B83` | Actions and active states |
+| `--paper` | `#F9F7F1` | `#F5F7FA` | `#F0EADC` | Workspace canvas |
+| `--surface` | `#FFFDF8` | `#FFFFFF` | `#FBF6E9` | Cards and fields |
+| `--ink` | `#282620` | `#191F28` | `#352D24` | Primary text |
+| `--accent` | `#A94933` | `#C0891B` | `#476B83` | Actions and active states |
 
 Dark mode supplies corresponding low-glare variants for all three styles. Status
 colors remain additive and always include text:
@@ -54,7 +54,7 @@ labels; meaning is never encoded by color alone.
   stack. The preference persists in `localStorage` (`quill-font`); default is serif.
 - **Style selector:** `quill-design-style` stores `margin`, `lab`, or `journal` in
   localStorage. The selection applies immediately and survives reloads.
-- **Hierarchy:** responsive 32–51 px library title; 28–39 px view titles; 18–19 px
+- **Hierarchy:** responsive 32–46 px library title; 28–39 px view titles; 18–19 px
   paper-card titles; 13–15 px reading text; 10–12 px metadata.
 - **Line length:** quote feed is capped at `max-w-4xl`; detail body remains a
   comfortable reading column inside the 768 px drawer.
@@ -127,14 +127,16 @@ Shared primitives: `Modal` (Escape, backdrop click, body scroll lock), `ToastSta
   quick-add when the user is not typing.
 - The first visit respects `prefers-color-scheme`; design style, theme, and reading
   font persist independently.
-- Motion is brief and nonessential; no autoplay or looping animations.
+- Motion is brief and nonessential; no autoplay or looping animations. The Editorial
+  detail drawer uses a short entrance transition, and all motion respects
+  `prefers-reduced-motion`.
 
 ## Responsive checks
 
 | Width | Expected |
 | --- | --- |
-| 1440×900 | Sidebar, three paper columns, hero and metrics; content scrolls naturally. |
-| 1280×720 | Sidebar, three columns, wrapping filters, no horizontal page scroll. |
+| 1440×900 | Sidebar, three paper columns, compact hero and metrics; content scrolls naturally. |
+| 1280×720 | Sidebar, two columns, wrapping filters, no horizontal page scroll. |
 | 1024 | Sidebar visible, two columns. |
 | 768 | Sidebar behind menu, quick-add hidden, two columns. |
 | 390 | Single column, stacked hero action, scrollable matrix. |
