@@ -41,7 +41,7 @@ export function QuotesView({
   }
 
   const renderRow = ({ paper, quote }: QuoteResult) => (
-    <article key={`${paper.id}-${quote.id}`} className="card p-4">
+    <article key={`${paper.id}-${quote.id}`} className="quote-card card p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <button
           className="group inline-flex items-center gap-1.5 text-left text-xs text-muted hover:text-ink"
@@ -62,7 +62,7 @@ export function QuotesView({
         </div>
       </div>
 
-      <blockquote className="mt-3 border-l-2 border-accent/40 pl-3.5 font-reading text-[15px] leading-7 text-ink">
+      <blockquote className="quote-card__text mt-3 font-reading text-[15px] leading-7 text-ink">
         <Highlight text={quote.text} query={query} />
       </blockquote>
 
@@ -93,22 +93,30 @@ export function QuotesView({
 
   if (roleFiltered) {
     return (
-      <div className="mx-auto w-full max-w-4xl space-y-3 px-3 py-5 sm:px-5">
-        <div className="flex items-baseline justify-between">
-          <h1 className="text-lg font-semibold tracking-tight">Quotes Feed</h1>
-          <span className="text-xs text-muted">{plural(rows.length, 'quote')}</span>
-        </div>
+      <div className="mx-auto w-full max-w-4xl space-y-3 px-3 py-7 sm:px-5 lg:px-7">
+        <header className="workspace-page-heading">
+          <div>
+            <div className="workspace-page-kicker">Collected passages</div>
+            <h1 className="workspace-page-title">Quotes Feed</h1>
+            <p className="mt-1 text-[13px] text-muted">The lines that make a source worth returning to.</p>
+          </div>
+          <span className="view-count">{plural(rows.length, 'quote')}</span>
+        </header>
         {rows.map(renderRow)}
       </div>
     );
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-7 px-3 py-5 sm:px-5">
-      <div className="flex items-baseline justify-between">
-        <h1 className="text-lg font-semibold tracking-tight">Quotes Feed</h1>
-        <span className="text-xs text-muted">{plural(rows.length, 'quote')}</span>
-      </div>
+    <div className="mx-auto w-full max-w-4xl space-y-7 px-3 py-7 sm:px-5 lg:px-7">
+      <header className="workspace-page-heading">
+        <div>
+          <div className="workspace-page-kicker">Collected passages</div>
+          <h1 className="workspace-page-title">Quotes Feed</h1>
+          <p className="mt-1 text-[13px] text-muted">The lines that make a source worth returning to.</p>
+        </div>
+        <span className="view-count">{plural(rows.length, 'quote')}</span>
+      </header>
       {QUOTE_ROLES.map((role) => {
         const group = rows.filter((row) => row.quote.role === role);
         if (group.length === 0) return null;

@@ -1,27 +1,30 @@
 # Design system
 
-A quiet academic workspace: warm paper, ink, one terracotta accent, serif reading
-text, sans chrome. The interface should disappear behind the research.
+Quill is an **editorial research desk**: a deep evergreen navigation rail anchors
+a bright, cool-mint workspace. Oversized serif display type gives the library a
+quiet, bookish voice; sea-glass green marks actions and research structure. The
+interface should feel considered without competing with the papers.
 
 ## Palette
 
 CSS variables live in `src/index.css`; Tailwind exposes them as `bg-paper`,
-`text-ink`, etc. (`tailwind.config.js` maps RGB channels).
+`text-ink`, and related tokens (`tailwind.config.js` maps RGB channels).
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--paper` | `#FAF9F6` | `#17181A` | App background |
-| `--surface` | `#FFFFFF` | `#1E1F22` | Cards, inputs, sidebar |
-| `--raised` | `#F4F2ED` | `#27282C` | Hover, quiet fills, code |
-| `--ink` | `#1E1E1C` | `#E8E5DE` | Primary text |
-| `--muted` | `#5C5952` | `#A6A298` | Secondary text |
-| `--faint` | `#8C887F` | `#7A766E` | Meta, placeholders, icons |
-| `--line` | `#E2DED5` | `#38393E` | Hairlines, borders |
-| `--accent` | `#7C5537` | `#C99E6E` | Primary actions, links, active nav |
-| `--accent-soft` | `#F3EADE` | `#312B25` | Active chips, highlights, selection |
-| `--sage` | `#4A6754` | `#8FB297` | Secondary/positive accent (reserved) |
+| `--paper` | `#F2F7F4` | `#0D1918` | Workspace canvas |
+| `--surface` | `#FFFFFF` | `#142321` | Cards, fields, overlays |
+| `--raised` | `#EDF3EF` | `#1B2F2B` | Quiet fills, hover, code |
+| `--ink` | `#142723` | `#E6F1EC` | Primary text |
+| `--muted` | `#536962` | `#A3B7AE` | Secondary text |
+| `--faint` | `#80938B` | `#7A9288` | Metadata, placeholders, icons |
+| `--line` | `#DAE5DF` | `#2F453E` | Borders and hairlines |
+| `--accent` | `#187663` | `#68D2B0` | Actions, links, active controls |
+| `--accent-soft` | `#E1F3EB` | `#1B3A30` | Selected chips and subtle emphasis |
+| `--sage` | `#C9AB69` | `#E1BE68` | Search highlights |
 
-Status colours are additive badges, always with text:
+The desktop sidebar uses a dedicated evergreen gradient (`#173B34` → `#0D2422`)
+with mint active states. Status colors remain additive and always include text:
 
 | Status | Light | Dark |
 | --- | --- | --- |
@@ -30,8 +33,8 @@ Status colours are additive badges, always with text:
 | Read | emerald 100/800 | emerald 900/200 |
 | Cited | violet 100/800 | violet 900/200 |
 
-Quote roles reuse the same families: Core Claim → accent, Empirical Evidence →
-emerald, Methodology → sky, Limitation/Gap → amber, Definition → violet.
+Quote roles use accent, emerald, sky, amber, and violet families with visible
+labels; meaning is never encoded by color alone.
 
 ## Typography
 
@@ -40,97 +43,99 @@ emerald, Methodology → sky, Limitation/Gap → amber, Definition → violet.
 --font-reading: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
 ```
 
-- **UI / chrome:** `font-ui`, 13–15 px, tight tracking on headings.
-- **Reading surfaces:** `font-reading` for paper titles in detail, takeaways,
+- **UI / chrome:** `font-ui`, 12–14 px, compact labels and clear control hierarchy.
+- **Display / reading:** `font-reading` for the library hero, paper titles, takeaways,
   blockquotes, and matrix takeaways.
-- **Serif/sans toggle:** `.sans-reading` on `<html>` sets `--font-reading` to the UI
-  stack. Persisted in `localStorage` (`quill-font`). Default: serif.
-- **Sizes:** page title 18 px; detail title 26 px serif; card title 15 px; body 13 px;
-  meta 12 px; micro-labels 11 px (`text-2xs`, uppercase tracking 0.08–0.12em).
-- **Line length:** quotes feed capped at `max-w-4xl` (~75 characters); detail body
-  `max-w-2xl` inside a 768 px drawer.
+- **Serif/sans toggle:** `.sans-reading` on `<html>` maps the reading stack to the UI
+  stack. The preference persists in `localStorage` (`quill-font`); default is serif.
+- **Hierarchy:** responsive 32–51 px library title; 28–39 px view titles; 18–19 px
+  paper-card titles; 13–15 px reading text; 10–12 px metadata.
+- **Line length:** quote feed is capped at `max-w-4xl`; detail body remains a
+  comfortable reading column inside the 768 px drawer.
 
-No web fonts are downloaded. Everything uses platform fonts for speed and privacy.
+No web fonts are downloaded. Platform fonts preserve speed, privacy, and offline use.
 
 ## Layout
 
-- App shell: `h-screen`, sidebar 264 px fixed on ≥1024 px, scrollable main.
-- Top bar: 64 px, sticky, blurred paper background. Search left; quick add right;
-  theme toggle far right.
-- Filter bar: 40–48 px, wraps on narrow screens; result count, status chips,
-  facet selects, clear.
-- Content max width: 1400 px (papers/matrix), 896 px (quotes feed/detail).
-- Paper grid: 1 column mobile, 2 ≥640 px, 3 ≥1280 px.
-- Detail drawer: right-side, full height, max 3xl (768 px), backdrop `black/30`.
-- Mobile: sidebar becomes a 288 px drawer with backdrop; top bar keeps search and
-  theme; quick add hides below 768 px (the Add paper button remains).
+- **App shell:** `h-screen`; 276 px evergreen navigation rail on desktop and a
+  scrollable content column.
+- **Top bar:** 72 px, sticky, translucent surface. Global search is primary; URL/DOI
+  quick-add and theme controls remain close at hand.
+- **Filter rail:** separate, lightly blurred strip with status chips and compact
+  facets; filters wrap rather than causing horizontal page scroll.
+- **Library landing:** full-width editorial hero, four compact overview metrics, then
+  a three-column paper collection.
+- **Paper cards:** status-colored edge, title/byline, highlighted takeaway, topic
+  chips, and quote count.
+- **Content widths:** up to 1480 px for papers/matrix; approximately 896 px for
+  quotes and detail reading.
+- **Detail drawer:** right-aligned, full-height, maximum 768 px with a soft backdrop.
+- **Mobile:** sidebar becomes a drawer; quick-add hides below 768 px while the Add
+  paper action remains available.
 
-Spacing follows a 4 px scale; cards use 12–16 px padding; section rhythm is 24–28 px.
-Radii: 6 px inputs/buttons, 8 px cards, 12 px modals/banner. Shadows are subtle:
-`card` for rest, `float` for overlays.
+Spacing uses a 4 px rhythm. Controls have 8–10 px radii; overview tiles, cards, and
+the hero use larger 16–24 px radii. Resting shadows stay soft; overlays receive
+stronger elevation.
 
 ## Components
 
 | Component | Notes |
 | --- | --- |
-| `.btn` | 13 px medium, hairline border, surface fill, hover raised. |
-| `.btn-primary` | Accent fill, paper text (dark ink in dark mode). |
-| `.btn-ghost` | Transparent, muted; icon buttons. |
-| `.btn-danger` | Red text on transparent; used for delete. |
-| `.input` | 13 px, 32–36 px tall, focus ring accent 15%. |
-| `.label` | 11 px uppercase, 0.09em tracking, muted. |
-| `.card` | Surface, hairline, subtle shadow; hover lift on paper cards. |
-| `.chip` | Pill, 12 px; `.chip-active` uses accent-soft. |
-| `.nav-item` | Sidebar row; active uses accent-soft + accent text. |
-| `.tag` | 11 px, tight radius; used for roles/methodology. |
+| `.btn` | 13 px semibold, rounded, clear hover/focus state. |
+| `.btn-primary` | Sea-glass fill; evergreen rail uses a mint variant for contrast. |
+| `.btn-ghost` | Quiet icon/text action with a visible hover surface. |
+| `.input` | Rounded field with a high-contrast accent focus ring. |
+| `.label` | Compact uppercase label with generous letter spacing. |
+| `.card` | White/dark surface, fine border, soft depth. |
+| `.library-hero` | Editorial introduction with a subtle circular line motif. |
+| `.library-stat` | Four quick-glance counts; two-column layout on phones. |
+| `.paper-card` | Structured source card with a colored status edge. |
+| `.nav-item` | Evergreen navigation row; active state uses a mint indicator. |
+| `.tag` | Compact labeled status, role, and methodology badge. |
 | `.skeleton` | Pulsing raised block for loading cards. |
 
 Shared primitives: `Modal` (Escape, backdrop click, body scroll lock), `ToastStack`
-(auto-dismiss 4.2 s), `EmptyState`, `StatusBadge`, `RoleTag`, `MethodologyTag`,
+(auto-dismiss), `EmptyState`, `StatusBadge`, `RoleTag`, `MethodologyTag`, and
 `Highlight` (token-aware `<mark>`).
 
 ## Interaction principles
 
-- **One primary action per surface.** Add paper in the sidebar; Fetch in quick add;
-  Add to library in the modal; Save quote in the editor.
-- **Progressive disclosure.** Detail metadata is read-first; “Edit” reveals a form.
-  Takeaway and notes are click-to-edit. Destructive actions require a second click.
-- **Selection is explicit.** Synthesis checkboxes appear on hover/focus and stay
-  visible when selected; a selection bar shows the count and export action.
-- **Search is instant and forgiving.** Fuzzy matching + substring fallback; matching
-  text is highlighted in titles, authors, venues, takeaways, topics, and quotes.
-- **Failure is visible.** Extraction warnings sit next to the source badge; duplicate
-  warnings list the existing paper with an “Open” link; save becomes “Save anyway”.
-- **Status is not colour-only.** Badges include labels; role tags include names.
+- **One primary action per surface.** Add paper in the sidebar and library hero; Fetch
+  in quick add; Add to library in the modal; Save quote in the editor.
+- **Progressive disclosure.** Detail metadata is read-first; Edit reveals a form.
+  Takeaway and notes are click-to-edit. Destructive actions require confirmation.
+- **Selection is explicit.** Synthesis checkboxes appear on hover/focus and remain
+  visible when selected; a selection bar shows count and export action.
+- **Search is forgiving.** Fuzzy matching plus substring fallback; matches are
+  highlighted across titles, authors, venues, takeaways, topics, and quotes.
+- **Failure is actionable.** Extraction warnings sit next to source details; duplicate
+  warnings link to the existing paper; blocked pages keep the URL for manual entry.
 
 ## Accessibility
 
-- All actions are real `<button>`/`<a>` elements with visible focus rings
-  (`focus-visible:ring-accent/40`).
-- Inputs have associated labels (`htmlFor`/`id`); icon-only buttons have
-  `aria-label`; the detail drawer uses `role="dialog"`/`aria-modal` in the modal and
-  a labelled header.
-- Escape closes quote editor → metadata editor → notes → takeaway → detail drawer.
-- `/` focuses search, `n` focuses quick add, ignored while typing.
-- Colour contrast targets WCAG AA for text; muted text is used for secondary content
-  only. Status relies on text + dot, not hue alone.
-- `prefers-color-scheme` is respected on first visit; the choice persists.
-- Reduced motion: hover transforms are 150 ms and non-essential; no autoplay video,
-  no parallax, no looping animation (only loading spinners).
+- Actions use real `<button>`/`<a>` elements and visible focus rings.
+- Inputs have associated labels; icon-only controls have `aria-label`.
+- Status and role always include readable text; muted text is reserved for secondary
+  information.
+- Escape closes editors before the detail drawer; `/` focuses search and `n` focuses
+  quick-add when the user is not typing.
+- The first visit respects `prefers-color-scheme`; theme and reading-font choices
+  persist.
+- Motion is brief and nonessential; no autoplay or looping animations.
 
 ## Responsive checks
 
 | Width | Expected |
 | --- | --- |
-| 1440×900 | Sidebar, 3 paper columns, all filter selects on one row (may wrap at 1280). |
-| 1280×720 | Sidebar, 3 columns, filter bar wraps gracefully, no horizontal page scroll. |
-| 1024 | Sidebar visible, 2 columns. |
-| 768 | Sidebar hidden behind menu, quick add hidden, 2 columns. |
-| 390 | Single column, stacked filter chips, scrollable matrix container. |
+| 1440×900 | Sidebar, three paper columns, hero and metrics; content scrolls naturally. |
+| 1280×720 | Sidebar, three columns, wrapping filters, no horizontal page scroll. |
+| 1024 | Sidebar visible, two columns. |
+| 768 | Sidebar behind menu, quick-add hidden, two columns. |
+| 390 | Single column, stacked hero action, scrollable matrix. |
 
 ## Content voice
 
-Precise, calm, researcher-facing. Short labels. No exclamation marks. Warnings say
-what happened and what to do next (“The publisher blocked automated access. Fill in
-the details manually — your URL is preserved.”). Empty states invite the next action
-without marketing language.
+Precise, calm, researcher-facing. Labels stay short. Warnings say what happened
+and what to do next (“The publisher blocked automated access. Fill in the details
+manually — your URL is preserved.”). Empty states invite the next action without
+marketing language.

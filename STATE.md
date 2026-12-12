@@ -44,53 +44,57 @@ generation or billed tokens.
 | Project path | `~/Projects/quill-research-manager` |
 | Session ID | `ses_d97ad9193ffer8UDR2IN1p6IyQ` |
 | Session started | **2026-12-12 03:36:02 UTC** (`2026-12-12 14:36:02 AEDT`) |
-| Snapshot time | **2026-12-12 03:48:34 UTC** (`2026-12-12 14:48:34 AEDT`); after v1.0.0 release and green workflows |
-| Wall-clock elapsed | **12 min 32 s** (session start → snapshot) |
+| Snapshot time | **2026-12-12 04:01:30 UTC** (`2026-12-12 15:01:30 AEDT`); after UI refresh and local QA |
+| Wall-clock elapsed | **25 min 28 s** (session start → snapshot) |
 | OpenCode | **2.5.1** |
 | Provider / model | **`opencode-go` / `gpt-6-luna`** |
-| Input / output / reasoning / cache read / cache write | **231 / 16,198 / 25,300 / 6,157,225 / 125,177** |
-| Raw token total / provider cost | **6,324,131 / $0.000000 USD** at this snapshot |
-| Combined raw tokens across original build + this session | **23,444,060** at this snapshot |
+| Input / output / reasoning / cache read / cache write | **417 / 38,546 / 52,370 / 17,162,551 / 223,499** |
+| Raw token total / provider cost | **17,477,383 / $0.000000 USD** at this snapshot |
+| Combined raw tokens across original build + this session | **34,597,312** at this snapshot |
 | App repository | <https://github.com/yx0128/quill-research-manager> |
 | Skill backup | <https://github.com/yx0128/quill-skill> |
 | Release | [v1.0.0](https://github.com/yx0128/quill-research-manager/releases/tag/v1.0.0) |
-| CI / Pages | Green ([CI](https://github.com/yx0128/quill-research-manager/actions/runs/48927125414), [Pages](https://github.com/yx0128/quill-research-manager/actions/runs/48927125437)) |
 | Live demo | <https://yx0128.github.io/quill-research-manager/> |
 
 This session created a separate project folder and GitHub repository from the
-existing tested implementation, updated repository and Pages paths, refreshed the
-reproduction notes, ran the full verification suite, and improved/published the
-reusable skill with a safer ephemeral Chrome DevTools port. Reusing the matching
-implementation avoided rebuilding the same app and reduced unnecessary work.
+existing tested implementation, updated repository and Pages paths, refreshed
+reproduction notes, and published the v1.0.0 release. It then redesigned the
+workspace with an evergreen navigation rail, mint-and-ink palette, editorial
+library hero, overview metrics, and updated Papers/Quotes/Matrix/detail screens.
+Screenshots and the design-system docs were refreshed, and the reusable skill was
+updated to match. Reusing the matching implementation avoided rebuilding the same
+app and reduced unnecessary work.
 
 ### Current session token accounting
 
 Raw total is the sum of input, output, reasoning, cache-read, and cache-write
-tokens. The combined figure adds this copy/release session to the earlier full-app
-implementation session; it is not fresh-generation tokens because it includes
-cache reads.
+tokens. The combined figure adds this project/release/UI session to the earlier
+full-app implementation session; it is not fresh-generation tokens because it
+includes cache reads.
 
 | Bucket | Tokens |
 | --- | ---: |
-| Input | 231 |
-| Output | 16,198 |
-| Reasoning | 25,300 |
-| Cache read | 6,157,225 |
-| Cache write | 125,177 |
-| **Raw total** | **6,324,131** |
+| Input | 417 |
+| Output | 38,546 |
+| Reasoning | 52,370 |
+| Cache read | 17,162,551 |
+| Cache write | 223,499 |
+| **Raw total** | **17,477,383** |
 | Provider-reported cost | $0.000000 USD at this snapshot |
-| Combined raw total (original + current session) | 23,444,060 |
+| Combined raw total (original + current session) | 34,597,312 |
 
 ### Verification in this project copy
 
 - `npm run typecheck` — clean.
 - `npm test` — 31 / 31 passing.
-- `npm run build` — production build succeeded (267.08 KB JS, 34.84 KB CSS).
-- `QUILL_URL=http://127.0.0.1:4319 node scripts/smoke.mjs` — 9 / 9 passing.
-- `npm run build:pages` — static demo build succeeded with this repository's base
-  path.
-- `QUILL_URL=http://127.0.0.1:4174/quill-research-manager/ node scripts/smoke.mjs`
+- `npm run build` — production build succeeded (270.61 KB JS, 43.10 KB CSS).
+- `QUILL_URL=http://127.0.0.1:4322 node scripts/smoke.mjs` — 9 / 9 passing.
+- `npm run build:pages` — static build succeeded (290.73 KB JS) with this repo's
+  base path.
+- `QUILL_URL=http://127.0.0.1:4175/quill-research-manager/ node scripts/smoke.mjs`
   — 10 / 10 passing.
+- Updated the papers, quotes, matrix, detail, dark-mode, Pages-demo, and 1280×720
+  screenshots.
 
 ## Reproduce session metrics
 
@@ -110,9 +114,9 @@ WHERE id='ses_d97ad9193ffer8UDR2IN1p6IyQ';"
 
 The row is updated as the session proceeds. Elapsed time is snapshot minus
 creation time and includes model reasoning, tool execution, dependency
-installation, tests, browser checks, and GitHub/CI time. This snapshot follows
-the v1.0.0 release and green CI/Pages workflows but precedes this final
-state-file commit and its follow-up workflows. Cost is the
+installation, tests, browser checks, and GitHub/CI time. This snapshot is after
+the visual refresh and local QA, but before pushing the UI update and its follow-up
+CI/Pages workflows. Cost is the
 provider-reported value; zero does not establish that the work was free. Cache
 reads are included in the raw total and should not be described as fresh output.
 

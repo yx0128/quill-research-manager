@@ -36,7 +36,7 @@ export function FilterBar({
   ) => (
     <select
       className={cn(
-        'h-8 max-w-[11rem] cursor-pointer rounded-md border border-line bg-surface px-2 text-xs text-muted focus:border-accent/60 focus:outline-none',
+        'h-9 max-w-[11rem] cursor-pointer rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition focus:border-accent/60 focus:outline-none focus:ring-4 focus:ring-accent/10',
         filters[key] && 'border-accent/40 bg-accent-soft text-accent',
       )}
       value={filters[key]}
@@ -53,7 +53,7 @@ export function FilterBar({
   );
 
   return (
-    <div className="flex flex-wrap items-center gap-2 border-b border-line bg-paper/60 px-3 py-2 sm:px-5">
+    <div className="filter-toolbar flex flex-wrap items-center gap-2.5 border-b border-line px-3 py-3 sm:px-5 lg:px-7">
       <span className="inline-flex items-center gap-1.5 text-xs text-muted">
         <SlidersHorizontal size={13} className="text-faint" />
         <span className="tabular-nums">
@@ -68,7 +68,7 @@ export function FilterBar({
             key={status}
             onClick={() => onToggleStatus(status)}
             className={cn(
-              'rounded-full border px-2 py-0.5 text-2xs font-medium transition',
+              'rounded-full border px-2.5 py-1 text-[10px] font-semibold transition',
               filters.status.includes(status)
                 ? 'border-accent/40 bg-accent-soft text-accent'
                 : 'border-line text-faint hover:text-ink',
@@ -88,7 +88,7 @@ export function FilterBar({
         {view === 'quotes' ? (
           <select
             className={cn(
-              'h-8 max-w-[11rem] cursor-pointer rounded-md border border-line bg-surface px-2 text-xs text-muted focus:border-accent/60 focus:outline-none',
+              'h-9 max-w-[11rem] cursor-pointer rounded-lg border border-line bg-surface px-2.5 text-xs text-muted transition focus:border-accent/60 focus:outline-none focus:ring-4 focus:ring-accent/10',
               filters.role && 'border-accent/40 bg-accent-soft text-accent',
             )}
             value={filters.role}
@@ -104,7 +104,7 @@ export function FilterBar({
           </select>
         ) : null}
         {active ? (
-          <button className="btn btn-ghost btn-sm h-8 gap-1 text-xs" onClick={onClear}>
+          <button className="btn btn-ghost btn-sm h-9 gap-1 text-xs" onClick={onClear}>
             <X size={12} /> Clear{count ? ` (${count})` : ''}
           </button>
         ) : null}

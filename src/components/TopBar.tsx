@@ -46,7 +46,7 @@ export function TopBar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-20 flex h-16 shrink-0 items-center gap-2 border-b border-line bg-paper/90 px-3 backdrop-blur-md sm:px-5">
+    <header className="topbar-shell sticky top-0 z-20 flex h-[72px] shrink-0 items-center gap-2.5 border-b border-line px-3 backdrop-blur-xl sm:px-5 lg:px-7">
       <button
         className="btn btn-ghost p-2 lg:hidden"
         onClick={onOpenMenu}
@@ -65,7 +65,7 @@ export function TopBar({
           value={query}
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="Search titles, authors, topics, quotes…"
-          className="input h-9 pl-9 pr-12"
+          className="input h-10 pl-9 pr-12"
           aria-label="Global search"
         />
         <kbd className="pointer-events-none absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-line bg-raised px-1.5 py-0.5 text-2xs text-faint sm:block">
@@ -90,7 +90,7 @@ export function TopBar({
           value={quickAdd}
           onChange={(event) => setQuickAdd(event.target.value)}
           placeholder="Paste paper URL or DOI…"
-          className="input h-9 pl-9 pr-20"
+          className="input h-10 pl-9 pr-20"
           aria-label="Quick add paper by URL or DOI"
         />
         <button

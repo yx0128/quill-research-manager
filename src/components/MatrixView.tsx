@@ -31,14 +31,18 @@ export function MatrixView({ papers, query, onOpen, onClearFilters }: MatrixView
   }
 
   return (
-    <div className="mx-auto w-full max-w-[1400px] px-3 py-5 sm:px-5">
-      <div className="mb-4">
-        <h1 className="text-lg font-semibold tracking-tight">Literature Matrix</h1>
-        <p className="text-xs text-muted">
-          {plural(papers.length, 'study', 'studies')} side by side — scan methodology, claims and
-          evidence coverage before drafting your review.
-        </p>
-      </div>
+    <div className="mx-auto w-full max-w-[1480px] px-3 py-7 sm:px-5 lg:px-7">
+      <header className="workspace-page-heading mb-5">
+        <div>
+          <div className="workspace-page-kicker">Compare your sources</div>
+          <h1 className="workspace-page-title">Literature Matrix</h1>
+          <p className="mt-1 text-[13px] text-muted">
+            {plural(papers.length, 'study', 'studies')} side by side—compare methods, claims, and
+            evidence before drafting your review.
+          </p>
+        </div>
+        <span className="view-count">{papers.length} studies</span>
+      </header>
 
       <div className="card overflow-hidden">
         <div className="overflow-x-auto">

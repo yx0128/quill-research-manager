@@ -83,7 +83,8 @@ library is a folder of Markdown files and the spreadsheets are always in sync.
 
 - Full-stack TypeScript: React/Vite + Fastify.
 - `gray-matter`, `cheerio`, `papaparse`, `fuse.js`, `lucide-react`, Tailwind.
-- Academic workspace aesthetic: warm paper palette, serif reading option, dark mode.
+- Editorial research-desk aesthetic: evergreen navigation, cool mint workspace,
+  serif reading option, and a coordinated dark mode.
 - Sidebar: navigation, status counters, topic/methodology quick filters, exports.
 - Top bar: global search + URL/DOI quick add.
 - Graceful failure for blocked publishers.

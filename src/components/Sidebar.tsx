@@ -73,15 +73,17 @@ export function Sidebar({
   ];
 
   return (
-    <div className="flex h-full flex-col bg-surface/80 backdrop-blur-sm">
-      <div className="flex items-center justify-between px-4 pb-3 pt-5">
+    <div className="sidebar-panel flex h-full flex-col">
+      <div className="sidebar-brand flex items-center justify-between px-5 pb-5 pt-6">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-paper shadow-sm dark:text-[#1c1a17]">
-            <Feather size={17} strokeWidth={2.2} />
+          <div className="brand-mark grid h-10 w-10 place-items-center rounded-2xl bg-accent text-paper shadow-sm dark:text-[#10231e]">
+            <Feather size={19} strokeWidth={2.1} />
           </div>
           <div className="leading-tight">
-            <div className="text-[15px] font-semibold tracking-tight">Quill</div>
-            <div className="text-2xs text-faint">Research library</div>
+            <div className="text-[15px] font-bold tracking-[0.08em]">QUILL</div>
+            <div className="mt-1 text-[9px] font-bold uppercase tracking-[0.16em] text-faint">
+              Research desk
+            </div>
           </div>
         </div>
         {onCloseMobile ? (
@@ -92,7 +94,7 @@ export function Sidebar({
       </div>
 
       <div className="flex-1 overflow-y-auto pb-2">
-        <div className="px-3">
+        <div className="px-4">
           <button className="btn btn-primary w-full" onClick={onAddPaper}>
             <Plus size={14} /> Add paper
           </button>

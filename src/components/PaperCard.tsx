@@ -16,9 +16,10 @@ export function PaperCard({ paper, query, selected, onToggleSelect, onOpen }: Pa
   return (
     <article
       className={cn(
-        'card group relative flex cursor-pointer flex-col p-4 transition hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-float focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40',
+        'paper-card card group flex cursor-pointer flex-col transition',
         selected && 'border-accent/50 ring-1 ring-accent/20',
       )}
+      data-status={paper.status}
       onClick={() => onOpen(paper.id)}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -55,11 +56,11 @@ export function PaperCard({ paper, query, selected, onToggleSelect, onOpen }: Pa
         ) : null}
       </div>
 
-      <h3 className="mt-2.5 text-[15px] font-semibold leading-snug tracking-[-0.01em]">
+      <h3 className="paper-card__title">
         <Highlight text={paper.title} query={query} />
       </h3>
 
-      <p className="mt-1 text-xs text-muted">
+      <p className="paper-card__byline">
         <Highlight text={formatAuthors(paper.authors)} query={query} />
         {paper.year ? <span className="text-faint"> · {paper.year}</span> : null}
         {paper.journal ? (
@@ -71,19 +72,22 @@ export function PaperCard({ paper, query, selected, onToggleSelect, onOpen }: Pa
       </p>
 
       {paper.takeaway ? (
-        <p className="mt-2.5 line-clamp-3 font-reading text-[13px] leading-relaxed text-muted">
-          <Highlight text={paper.takeaway} query={query} />
-        </p>
+        <div className="paper-card__takeaway">
+          <span className="paper-card__takeaway-label">Key takeaway</span>
+          <span className="line-clamp-3">
+            <Highlight text={paper.takeaway} query={query} />
+          </span>
+        </div>
       ) : (
-        <p className="mt-2.5 text-[13px] italic text-faint">No takeaway yet.</p>
+        <div className="paper-card__takeaway italic">No takeaway recorded yet.</div>
       )}
 
       {paper.topics.length ? (
-        <div className="mt-3 flex flex-wrap gap-1">
+        <div className="paper-card__topics">
           {paper.topics.slice(0, 4).map((topic) => (
             <span
               key={topic}
-              className="rounded bg-raised px-1.5 py-0.5 text-2xs font-medium text-muted"
+              className="paper-card__topic"
             >
               <Highlight text={topic} query={query} />
             </span>
@@ -91,7 +95,7 @@ export function PaperCard({ paper, query, selected, onToggleSelect, onOpen }: Pa
         </div>
       ) : null}
 
-      <div className="mt-auto flex items-center justify-between gap-2 pt-3.5 text-2xs text-faint">
+      <div className="paper-card__footer flex items-center justify-between gap-2">
         <span className="inline-flex items-center gap-1">
           <MessageSquareQuote size={12} />
           {plural(paper.quotes.length, 'quote')}

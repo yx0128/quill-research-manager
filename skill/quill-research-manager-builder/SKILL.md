@@ -185,7 +185,8 @@ extraction requests in dev.
 
 UI notes that worked:
 
-- Warm paper palette (`#FAF9F6` / `#17181A`), terracotta accent, serif reading font.
+- Cool mist canvas (`#F2F7F4`), evergreen navigation (`#173B34`), sea-glass accents,
+  serif editorial titles, and a concise overview-stat strip above source cards.
 - One primary action per surface; read-first detail with click-to-edit blocks.
 - Role colors: accent/emerald/sky/amber/violet.
 - Three paper columns at ≥1280 px; quote feed capped at ~896 px.

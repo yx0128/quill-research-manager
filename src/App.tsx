@@ -292,8 +292,8 @@ export default function App() {
   );
 
   return (
-    <div className="flex h-screen overflow-hidden bg-paper text-ink">
-      <aside className="hidden w-[264px] shrink-0 border-r border-line lg:block">{sidebar}</aside>
+    <div className="app-shell flex h-screen overflow-hidden text-ink">
+      <aside className="hidden w-[276px] shrink-0 lg:block">{sidebar}</aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar
@@ -330,7 +330,7 @@ export default function App() {
           onClear={clearFilters}
         />
 
-        <main ref={mainRef} className="flex-1 overflow-y-auto">
+        <main ref={mainRef} className="workspace-main flex-1 overflow-y-auto">
           {loading ? (
             <div className="mx-auto grid w-full max-w-[1400px] gap-3 px-3 py-5 sm:grid-cols-2 sm:px-5 xl:grid-cols-3">
               {Array.from({ length: 6 }).map((_, index) => (

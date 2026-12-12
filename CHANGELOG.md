@@ -4,6 +4,15 @@ All notable changes to Quill are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Refreshed the workspace with evergreen navigation, a cool mint canvas, an editorial
+  library hero, overview metrics, and redesigned source cards.
+- Updated the Quotes Feed, Literature Matrix, dark theme, and project screenshots to
+  match the new visual system.
+
 ## [1.0.0] — 2026-12-09
 
 ### Added
