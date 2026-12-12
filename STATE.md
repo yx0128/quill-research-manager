@@ -44,17 +44,18 @@ generation or billed tokens.
 | Project path | `~/Projects/quill-research-manager` |
 | Session ID | `ses_d97ad9193ffer8UDR2IN1p6IyQ` |
 | Session started | **2026-12-12 03:36:02 UTC** (`2026-12-12 14:36:02 AEDT`) |
-| Snapshot time | **2026-12-12 05:09:46 UTC** (`2026-12-12 16:09:46 AEDT`); after style selector and local QA |
-| Wall-clock elapsed | **1 h 33 min 44 s** (session start → snapshot) |
+| Snapshot time | **2026-12-12 05:11:56 UTC** (`2026-12-12 16:11:56 AEDT`); after publish and green CI/Pages |
+| Wall-clock elapsed | **1 h 35 min 54 s** (session start → snapshot) |
 | OpenCode | **2.5.1** |
 | Provider / model | **`opencode-go` / `gpt-6-luna`** |
-| Input / output / reasoning / cache read / cache write | **750 / 88,564 / 105,123 / 53,166,989 / 402,222** |
-| Raw token total / provider cost | **53,763,648 / $0.000000 USD** at this snapshot |
-| Combined raw tokens across original build + this session | **70,883,577** at this snapshot |
+| Input / output / reasoning / cache read / cache write | **783 / 91,031 / 106,904 / 57,614,498 / 410,230** |
+| Raw token total / provider cost | **58,223,446 / $0.000000 USD** at this snapshot |
+| Combined raw tokens across original build + this session | **75,343,375** at this snapshot |
 | App repository | <https://github.com/yx0128/quill-research-manager> |
 | Skill backup | <https://github.com/yx0128/quill-skill> |
 | Release | [v1.0.0](https://github.com/yx0128/quill-research-manager/releases/tag/v1.0.0) |
 | Live demo | <https://yx0128.github.io/quill-research-manager/> |
+| Latest CI / Pages | [CI](https://github.com/yx0128/quill-research-manager/actions/runs/48934818933) · [Pages](https://github.com/yx0128/quill-research-manager/actions/runs/48934818900) |
 
 This session created a separate project folder and GitHub repository from the
 existing tested implementation, updated repository and Pages paths, refreshed
@@ -73,14 +74,14 @@ includes cache reads.
 
 | Bucket | Tokens |
 | --- | ---: |
-| Input | 750 |
-| Output | 88,564 |
-| Reasoning | 105,123 |
-| Cache read | 53,166,989 |
-| Cache write | 402,222 |
-| **Raw total** | **53,763,648** |
+| Input | 783 |
+| Output | 91,031 |
+| Reasoning | 106,904 |
+| Cache read | 57,614,498 |
+| Cache write | 410,230 |
+| **Raw total** | **58,223,446** |
 | Provider-reported cost | $0.000000 USD at this snapshot |
-| Combined raw total (original + current session) | 70,883,577 |
+| Combined raw total (original + current session) | 75,343,375 |
 
 ### Verification in this project copy
 
@@ -114,8 +115,8 @@ WHERE id='ses_d97ad9193ffer8UDR2IN1p6IyQ';"
 The row is updated as the session proceeds. Elapsed time is snapshot minus
 creation time and includes model reasoning, tool execution, dependency
 installation, tests, browser checks, and GitHub/CI time. This snapshot is after
-the style-selector implementation and local/Pages QA, but before publishing this
-update and its follow-up CI/Pages workflows. Cost is the
+the three-style selector was published and its CI/Pages workflows passed, but
+before this final state-file commit and its follow-up workflows. Cost is the
 provider-reported value; zero does not establish that the work was free. Cache
 reads are included in the raw total and should not be described as fresh output.
 
