@@ -8,8 +8,8 @@ All notable changes to Quill are documented here. The format follows
 
 ### Changed
 
-- Added three persistent visual systems—Margin Notes, Research Lab, and Field
-  Journal—with distinct typography, palettes, navigation, and paper-card treatments.
+- Added three persistent visual systems—Editorial, Modernist, and Analog—
+  with distinct typography, palettes, navigation, and paper-card treatments.
 - Kept style selection independent from light/dark mode and the serif/sans reading
   control; refreshed Quotes Feed, Literature Matrix, and project screenshots.
 

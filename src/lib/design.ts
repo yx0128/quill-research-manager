@@ -1,7 +1,7 @@
 export const DESIGN_STYLES = [
-  { id: 'margin', label: 'Margin Notes' },
-  { id: 'lab', label: 'Research Lab' },
-  { id: 'journal', label: 'Field Journal' },
+  { id: 'margin', label: 'Editorial' },
+  { id: 'lab', label: 'Modernist' },
+  { id: 'journal', label: 'Analog' },
 ] as const;
 
 export type DesignStyle = (typeof DESIGN_STYLES)[number]['id'];

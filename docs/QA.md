@@ -100,7 +100,7 @@ QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke
 - [x] Synthesis export (selection bar and sidebar) downloads Markdown.
 - [x] Light/dark toggle persists after reload.
 - [x] Serif/sans reading toggle persists.
-- [x] Margin Notes / Research Lab / Field Journal styles switch and persist independently.
+- [x] Editorial / Modernist / Analog styles switch and persist independently.
 - [x] Deep links `?view=quotes`, `?view=matrix`, `?paper=<id>` work.
 - [x] Keyboard: `/`, `n`, `Esc`.
 - [x] Mobile drawer opens/closes at <1024 px.
@@ -123,9 +123,9 @@ QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke
 | `docs/screenshot-detail.png` | 1440×1300, paper detail drawer |
 | `docs/screenshot-1280x720.png` | 1280×720 responsive check |
 | `docs/screenshot-dark.png` | 1440×900, dark mode |
-| `docs/screenshot-margin-notes.png` | 1440×1000, Margin Notes style |
-| `docs/screenshot-research-lab.png` | 1440×1000, Research Lab style |
-| `docs/screenshot-field-journal.png` | 1440×1000, Field Journal style |
+| `docs/screenshot-editorial.png` | 1440×1000, Editorial style |
+| `docs/screenshot-modernist.png` | 1440×1000, Modernist style |
+| `docs/screenshot-analog.png` | 1440×1000, Analog style |
 | `docs/STYLE_GALLERY.md` | Style descriptions and screenshots |
 
 ## Known limitations

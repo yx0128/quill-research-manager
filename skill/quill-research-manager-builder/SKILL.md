@@ -34,7 +34,7 @@ Leave behind:
 5. Quote CRUD with page/section, role tag, keywords, formatted citation copy.
 6. APA 7 / IEEE / BibTeX, bulk `.bib`, synthesis `.md`, CSV downloads.
 7. Fuzzy global search + faceted filters + Papers / Quotes Feed / Literature Matrix.
-8. Three persisted design styles (Margin Notes, Research Lab, Field Journal), independent light/dark and serif/sans preferences, desktop-first accessibility, and keyboard shortcuts.
+8. Three persisted design styles (Editorial, Modernist, Analog), independent light/dark and serif/sans preferences, desktop-first accessibility, and keyboard shortcuts.
 9. 30+ Vitest tests and an 11-assertion local / 12-assertion static-demo browser smoke test.
 10. README, AGENTS handoff, product spec, architecture, data format, API, design
     system, QA, reproduction, state format, contributing/security/conduct/changelog,
@@ -185,8 +185,8 @@ extraction requests in dev.
 
 UI notes that worked:
 
-- Offer selectable visual systems rather than palette-only variations: Margin Notes (editorial masthead),
-  Research Lab (compact instrument rail), and Field Journal (ruled-paper reading layout). Keep the style
+- Offer selectable visual systems rather than palette-only variations: Editorial (masthead),
+  Modernist (compact icon rail), and Analog (ruled-paper reading layout). Keep the style
   preference separate from dark mode, the reading-font toggle, and all paper data.
 - One primary action per surface; read-first detail with click-to-edit blocks.
 - Role colors: accent/emerald/sky/amber/violet.

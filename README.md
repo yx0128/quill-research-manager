@@ -55,8 +55,8 @@ falls back to manual entry. CSV/BibTeX/synthesis exports are generated in-browse
   notes.
 - **Excel/R/Python ready.** `index.csv` and `quotes.csv` are re-synced on every
   create, edit, and delete.
-- **Three selectable visual styles.** Switch between Margin Notes, Research Lab,
-  and Field Journal; style, light/dark theme, and serif/sans preferences persist
+- **Three selectable visual styles.** Switch between Editorial, Modernist,
+  and Analog; style, light/dark theme, and serif/sans preferences persist
   independently. [See the style gallery](docs/STYLE_GALLERY.md).
 
 | Literature matrix | Quote feed | Paper detail |

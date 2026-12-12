@@ -7,9 +7,9 @@ underlying research data or workflows.
 
 | Style | Visual character | Layout |
 | --- | --- | --- |
-| **Margin Notes** | Ivory, ink, and restrained terracotta; oversized editorial serif. | Horizontal masthead, generous two-column paper collection, print-like cards. |
-| **Research Lab** | Graphite, steel, and signal amber; heavy sans display and compact labels. | Narrow icon rail, dense instrument-panel cards, high-contrast hierarchy. |
-| **Field Journal** | Parchment, pencil blue, and ruled-paper texture; italic book serif. | Notebook sidebar, lined surfaces, annotated reading cards. |
+| **Editorial** | Ivory, ink, and restrained terracotta; oversized editorial serif. | Horizontal masthead, generous two-column paper collection, print-like cards. |
+| **Modernist** | Graphite, steel, and signal amber; heavy sans display and compact labels. | Narrow icon rail, dense instrument-panel cards, high-contrast hierarchy. |
+| **Analog** | Parchment, pencil blue, and ruled-paper texture; italic book serif. | Notebook sidebar, lined surfaces, annotated reading cards. |
 
 ## Palette
 
@@ -20,7 +20,7 @@ dark counterpart.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| Token | Margin Notes | Research Lab | Field Journal | Use |
+| Token | Editorial | Modernist | Analog | Use |
 | --- | --- | --- | --- | --- |
 | `--paper` | `#FAF8F3` | `#F5F7FA` | `#F0EADC` | Workspace canvas |
 | `--surface` | `#FFFDF9` | `#FFFFFF` | `#FBF6E9` | Cards and fields |

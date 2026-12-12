@@ -1,24 +1,24 @@
 # Style gallery
 
-Choose **Margin Notes**, **Research Lab**, or **Field Journal** from the top-bar
+Choose **Editorial**, **Modernist**, or **Analog** from the top-bar
 style selector. The choice persists locally and is independent of the light/dark
 and serif/sans controls.
 
-## Margin Notes
+## Editorial
 
 Ivory, ink, and restrained terracotta; a horizontal masthead and generous editorial
 serif type.
 
-![Margin Notes style](screenshot-margin-notes.png)
+![Editorial style](screenshot-editorial.png)
 
-## Research Lab
+## Modernist
 
 Compact icon rail, high-contrast type, steel surfaces, and signal-amber actions.
 
-![Research Lab style](screenshot-research-lab.png)
+![Modernist style](screenshot-modernist.png)
 
-## Field Journal
+## Analog
 
 Parchment surfaces, pencil-blue accents, lined-paper texture, and italic book serif.
 
-![Field Journal style](screenshot-field-journal.png)
+![Analog style](screenshot-analog.png)

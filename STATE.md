@@ -44,13 +44,13 @@ generation or billed tokens.
 | Project path | `~/Projects/quill-research-manager` |
 | Session ID | `ses_d97ad9193ffer8UDR2IN1p6IyQ` |
 | Session started | **2026-12-12 03:36:02 UTC** (`2026-12-12 14:36:02 AEDT`) |
-| Snapshot time | **2026-12-12 05:11:56 UTC** (`2026-12-12 16:11:56 AEDT`); after publish and green CI/Pages |
-| Wall-clock elapsed | **1 h 35 min 54 s** (session start → snapshot) |
+| Snapshot time | **2026-12-12 05:29:05 UTC** (`2026-12-12 16:29:05 AEDT`); after final labels and local/Pages QA |
+| Wall-clock elapsed | **1 h 53 min 03 s** (session start → snapshot) |
 | OpenCode | **2.5.1** |
 | Provider / model | **`opencode-go` / `gpt-6-luna`** |
-| Input / output / reasoning / cache read / cache write | **783 / 91,031 / 106,904 / 57,614,498 / 410,230** |
-| Raw token total / provider cost | **58,223,446 / $0.000000 USD** at this snapshot |
-| Combined raw tokens across original build + this session | **75,343,375** at this snapshot |
+| Input / output / reasoning / cache read / cache write | **891 / 98,381 / 118,763 / 72,864,051 / 436,862** |
+| Raw token total / provider cost | **73,518,948 / $0.000000 USD** at this snapshot |
+| Combined raw tokens across original build + this session | **90,638,877** at this snapshot |
 | App repository | <https://github.com/yx0128/quill-research-manager> |
 | Skill backup | <https://github.com/yx0128/quill-skill> |
 | Release | [v1.0.0](https://github.com/yx0128/quill-research-manager/releases/tag/v1.0.0) |
@@ -60,8 +60,8 @@ generation or billed tokens.
 This session created a separate project folder and GitHub repository from the
 existing tested implementation, updated repository and Pages paths, refreshed
 reproduction notes, and published the v1.0.0 release. It redesigned the workspace,
-then added a persistent selector for three independently styled layouts—Margin
-Notes, Research Lab, and Field Journal—without changing research data or its
+then added a persistent selector for three independently styled layouts—Editorial,
+Modernist, and Analog—without changing research data or its
 Markdown/CSV storage. Screenshots, QA and handoff docs, and the reusable skill were
 updated. Reusing the matching implementation avoided rebuilding the same app.
 
@@ -74,14 +74,14 @@ includes cache reads.
 
 | Bucket | Tokens |
 | --- | ---: |
-| Input | 783 |
-| Output | 91,031 |
-| Reasoning | 106,904 |
-| Cache read | 57,614,498 |
-| Cache write | 410,230 |
-| **Raw total** | **58,223,446** |
+| Input | 891 |
+| Output | 98,381 |
+| Reasoning | 118,763 |
+| Cache read | 72,864,051 |
+| Cache write | 436,862 |
+| **Raw total** | **73,518,948** |
 | Provider-reported cost | $0.000000 USD at this snapshot |
-| Combined raw total (original + current session) | 75,343,375 |
+| Combined raw total (original + current session) | 90,638,877 |
 
 ### Verification in this project copy
 
@@ -115,8 +115,8 @@ WHERE id='ses_d97ad9193ffer8UDR2IN1p6IyQ';"
 The row is updated as the session proceeds. Elapsed time is snapshot minus
 creation time and includes model reasoning, tool execution, dependency
 installation, tests, browser checks, and GitHub/CI time. This snapshot is after
-the three-style selector was published and its CI/Pages workflows passed, but
-before this final state-file commit and its follow-up workflows. Cost is the
+the final labels and local/Pages QA, but before pushing the name refinements and
+their CI/Pages workflows. Cost is the
 provider-reported value; zero does not establish that the work was free. Cache
 reads are included in the raw total and should not be described as fresh output.
 
