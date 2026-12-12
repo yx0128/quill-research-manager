@@ -1,0 +1,16 @@
+node_modules
+dist
+dist-server
+.DS_Store
+*.log
+.env
+.env.*
+data/.trash
+coverage
+.vite
+
+*.tsbuildinfo
+
+# Commit the Pages demo flag (no secrets)
+!/.env.pages
+!/.env.example
