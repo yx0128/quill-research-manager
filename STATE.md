@@ -44,15 +44,18 @@ generation or billed tokens.
 | Project path | `~/Projects/quill-research-manager` |
 | Session ID | `ses_d97ad9193ffer8UDR2IN1p6IyQ` |
 | Session started | **2026-12-12 03:36:02 UTC** (`2026-12-12 14:36:02 AEDT`) |
-| Snapshot time | **2026-12-12 03:47:05 UTC** (`2026-12-12 14:47:05 AEDT`); after CI and Pages passed |
-| Wall-clock elapsed | **11 min 03 s** (session start → snapshot) |
+| Snapshot time | **2026-12-12 03:48:34 UTC** (`2026-12-12 14:48:34 AEDT`); after v1.0.0 release and green workflows |
+| Wall-clock elapsed | **12 min 32 s** (session start → snapshot) |
 | OpenCode | **2.5.1** |
 | Provider / model | **`opencode-go` / `gpt-6-luna`** |
-| Input / output / reasoning / cache read / cache write | **201 / 13,324 / 22,355 / 4,977,783 / 113,730** |
-| Raw token total / provider cost | **5,127,393 / $0.000000 USD** at this snapshot |
-| Combined raw tokens across original build + this session | **22,247,322** at this snapshot |
+| Input / output / reasoning / cache read / cache write | **231 / 16,198 / 25,300 / 6,157,225 / 125,177** |
+| Raw token total / provider cost | **6,324,131 / $0.000000 USD** at this snapshot |
+| Combined raw tokens across original build + this session | **23,444,060** at this snapshot |
 | App repository | <https://github.com/yx0128/quill-research-manager> |
 | Skill backup | <https://github.com/yx0128/quill-skill> |
+| Release | [v1.0.0](https://github.com/yx0128/quill-research-manager/releases/tag/v1.0.0) |
+| CI / Pages | Green ([CI](https://github.com/yx0128/quill-research-manager/actions/runs/48927125414), [Pages](https://github.com/yx0128/quill-research-manager/actions/runs/48927125437)) |
+| Live demo | <https://yx0128.github.io/quill-research-manager/> |
 
 This session created a separate project folder and GitHub repository from the
 existing tested implementation, updated repository and Pages paths, refreshed the
@@ -69,14 +72,14 @@ cache reads.
 
 | Bucket | Tokens |
 | --- | ---: |
-| Input | 201 |
-| Output | 13,324 |
-| Reasoning | 22,355 |
-| Cache read | 4,977,783 |
-| Cache write | 113,730 |
-| **Raw total** | **5,127,393** |
+| Input | 231 |
+| Output | 16,198 |
+| Reasoning | 25,300 |
+| Cache read | 6,157,225 |
+| Cache write | 125,177 |
+| **Raw total** | **6,324,131** |
 | Provider-reported cost | $0.000000 USD at this snapshot |
-| Combined raw total (original + current session) | 22,247,322 |
+| Combined raw total (original + current session) | 23,444,060 |
 
 ### Verification in this project copy
 
@@ -108,8 +111,8 @@ WHERE id='ses_d97ad9193ffer8UDR2IN1p6IyQ';"
 The row is updated as the session proceeds. Elapsed time is snapshot minus
 creation time and includes model reasoning, tool execution, dependency
 installation, tests, browser checks, and GitHub/CI time. This snapshot follows
-the first green CI and Pages workflows and precedes the version tag and final
-state-file commit. Cost is the
+the v1.0.0 release and green CI/Pages workflows but precedes this final
+state-file commit and its follow-up workflows. Cost is the
 provider-reported value; zero does not establish that the work was free. Cache
 reads are included in the raw total and should not be described as fresh output.
 
