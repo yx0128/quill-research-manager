@@ -93,20 +93,21 @@ export function Sidebar({
         ) : null}
       </div>
 
-      <div className="flex-1 overflow-y-auto pb-2">
-        <div className="px-4">
+      <div className="sidebar-content flex-1 overflow-y-auto pb-2">
+        <div className="sidebar-add-section px-4">
           <button className="btn btn-primary w-full" onClick={onAddPaper}>
             <Plus size={14} /> Add paper
           </button>
         </div>
 
-        <nav className="mt-4 space-y-0.5 px-2">
+        <nav className="sidebar-nav mt-4 space-y-0.5 px-2">
         {nav.map((item) => {
           const Icon = item.icon;
           return (
             <button
               key={item.id}
               className={cn('nav-item', view === item.id && 'nav-item-active')}
+              aria-label={item.label}
               onClick={() => {
                 onViewChange(item.id);
                 onCloseMobile?.();
@@ -122,7 +123,7 @@ export function Sidebar({
         })}
       </nav>
 
-      <div className="mt-5 px-2">
+        <div className="sidebar-status mt-5 px-2">
         <div className="sidebar-heading">Reading status</div>
         <div className="space-y-0.5">
           {STATUSES.map((status) => {
@@ -146,7 +147,7 @@ export function Sidebar({
       </div>
 
       {facets.topics.length > 0 ? (
-        <div className="mt-4 px-2">
+        <div className="sidebar-topics mt-4 px-2">
           <div className="sidebar-heading">Topics</div>
           <div className="flex flex-wrap gap-1 px-1">
             {facets.topics.slice(0, 8).map((topic) => (
@@ -165,7 +166,7 @@ export function Sidebar({
       ) : null}
 
       {facets.methodologies.length > 0 ? (
-        <div className="mt-4 px-2">
+        <div className="sidebar-methods mt-4 px-2">
           <div className="sidebar-heading">Methodology</div>
           <div className="flex flex-wrap gap-1 px-1">
             {facets.methodologies.slice(0, 6).map((method) => (
@@ -185,22 +186,43 @@ export function Sidebar({
         </div>
       ) : null}
 
-      <div className="mt-5 px-2 pb-3">
+      <div className="sidebar-exports mt-5 px-2 pb-3">
         <div className="sidebar-heading">Export</div>
-        <div className="space-y-0.5">
-          <button className="nav-item" onClick={() => onExport('papers')}>
+        <div className="sidebar-export-actions space-y-0.5">
+          <button
+            className="nav-item"
+            onClick={() => onExport('papers')}
+            aria-label="Download papers CSV"
+            title="Download papers.csv"
+          >
             <FileSpreadsheet size={14} /> <span className="flex-1">papers.csv</span>
             <Download size={12} className="text-faint" />
           </button>
-          <button className="nav-item" onClick={() => onExport('quotes')}>
+          <button
+            className="nav-item"
+            onClick={() => onExport('quotes')}
+            aria-label="Download quotes CSV"
+            title="Download quotes.csv"
+          >
             <FileSpreadsheet size={14} /> <span className="flex-1">quotes.csv</span>
             <Download size={12} className="text-faint" />
           </button>
-          <button className="nav-item" onClick={() => onExport('bib')}>
+          <button
+            className="nav-item"
+            onClick={() => onExport('bib')}
+            aria-label="Download BibTeX library"
+            title="Download library.bib"
+          >
             <BookMarked size={14} /> <span className="flex-1">library.bib</span>
             <Download size={12} className="text-faint" />
           </button>
-          <button className="nav-item" onClick={onExportSynthesis} disabled={visibleCount === 0}>
+          <button
+            className="nav-item"
+            onClick={onExportSynthesis}
+            disabled={visibleCount === 0}
+            aria-label="Export synthesis Markdown"
+            title="Export synthesis Markdown"
+          >
             <FileText size={14} />
             <span className="flex-1">Synthesis .md</span>
             <span className="text-2xs tabular-nums text-faint">{visibleCount}</span>
@@ -209,12 +231,13 @@ export function Sidebar({
       </div>
       </div>
 
-      <div className="shrink-0 border-t border-line px-3 py-3">
+      <div className="sidebar-footer shrink-0 border-t border-line px-3 py-3">
         <div className="flex items-center gap-1">
           <button
             className="btn btn-ghost flex-1 justify-start gap-2 text-xs"
             onClick={onToggleTheme}
             title="Toggle light / dark theme"
+            aria-label="Toggle light or dark theme"
           >
             {theme === 'dark' ? <Sun size={14} /> : <Moon size={14} />}
             {theme === 'dark' ? 'Light' : 'Dark'}
@@ -223,6 +246,7 @@ export function Sidebar({
             className="btn btn-ghost flex-1 justify-start gap-2 text-xs"
             onClick={onToggleFont}
             title="Toggle serif / sans reading font"
+            aria-label="Toggle serif or sans reading font"
           >
             <Type size={14} />
             {readingFont === 'serif' ? 'Serif' : 'Sans'}

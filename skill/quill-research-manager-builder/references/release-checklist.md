@@ -30,7 +30,7 @@
 
 - [ ] Typecheck clean, strict.
 - [ ] 30+ tests, including storage round-trip and CSV sync.
-- [ ] Browser smoke 9/9 and self-cleaning.
+- [ ] Browser smoke 11/11 local, 12/12 static, and self-cleaning.
 - [ ] No unused imports; production build small (< 300 KB JS is a good target).
 - [ ] No secrets, no `node_modules`, no `dist` committed.
 - [ ] `.gitignore` covers build output, env, logs, `.DS_Store`.

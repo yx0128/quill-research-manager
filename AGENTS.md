@@ -13,8 +13,8 @@ Quill 1.0.0 is a local-first research paper and quote manager:
 - **Storage:** Markdown files with YAML frontmatter (`data/papers/*.md`) as the
   source of truth, plus generated `data/index.csv` and `data/quotes.csv`.
 - **No database.** Ever. No SQLite, Postgres, Mongo, Supabase, Firebase, IndexedDB
-  for library data, or localStorage for papers. localStorage is used only for theme
-  and reading-font preference.
+  for library data, or localStorage for papers. localStorage stores only UI
+  preferences: design style, theme, and reading font.
 - **Runtime:** Node ≥ 20 (developed on Node 26), npm.
 
 ```
@@ -49,7 +49,7 @@ browser ── /api /* ──► Fastify (server/app.ts, :4318)
 7. **Keep the shared contract in sync.** `shared/types.ts` is imported by both
    server and client. Server validation lives in `server/app.ts` (Zod).
 8. **Strict TypeScript.** `npm run typecheck` must pass with no `any` escapes.
-9. **Tests before publish.** `npm test` (31) and `npm run smoke` (9, server must be
+9. **Tests before publish.** `npm test` (31) and `npm run smoke` (11, server must be
    running from a production build). Update counts in README/QA if they change.
 10. **Desktop-first.** Verify 1440×900 and 1280×720. Do not break the mobile drawer.
 
@@ -85,6 +85,7 @@ Data directory: `QUILL_DATA_DIR` (default `./data`). Port: `PORT` (default `4318
 | `src/lib/format.ts` | Author formatting, list parsing, clipboard, quote citation. |
 | `src/lib/api.ts` | Typed fetch wrapper, export downloads, static-demo switch. |
 | `src/lib/demo-api.ts` | Browser-only adapter for GitHub Pages: localStorage store, Crossref/DataCite extraction, client exports. |
+| `src/lib/design.ts` | Three design choices and the persisted default. |
 | `scripts/smoke.mjs` | Zero-dependency Chrome DevTools Protocol smoke test. |
 
 ## 5. Storage contract (must not drift)
@@ -329,7 +330,7 @@ new session, add a new row/section; do not overwrite the original measurement.
 - [ ] `npm run typecheck` clean.
 - [ ] `npm test` all green.
 - [ ] `npm run build` succeeds.
-- [ ] `npm run smoke` 9/9 against the production server.
+- [ ] `npm run smoke` 11/11 against the production server.
 - [ ] Create/edit/delete a paper and confirm `.md`, `index.csv`, `quotes.csv` agree.
 - [ ] No new network calls except explicit extraction.
 - [ ] Docs updated (README/API/DATA_FORMAT as applicable).

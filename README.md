@@ -6,7 +6,7 @@ No database. Every paper is a Markdown file you own.
 [![CI](https://github.com/yx0128/quill-research-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yx0128/quill-research-manager/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-7C5537.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%E2%89%A520-4A6754.svg)](package.json)
-[![Tests](https://img.shields.io/badge/tests-31%20unit%20%2B%209%20browser-4A6754.svg)](docs/QA.md)
+[![Tests](https://img.shields.io/badge/tests-31%20unit%20%2B%2011%20browser-4A6754.svg)](docs/QA.md)
 [![No database](https://img.shields.io/badge/storage-flat%20files-7C5537.svg)](docs/DATA_FORMAT.md)
 
 ![Quill banner](docs/banner.svg)
@@ -55,7 +55,9 @@ falls back to manual entry. CSV/BibTeX/synthesis exports are generated in-browse
   notes.
 - **Excel/R/Python ready.** `index.csv` and `quotes.csv` are re-synced on every
   create, edit, and delete.
-- **Light/dark + serif/sans.** Built for long reading sessions. Preferences persist.
+- **Three selectable visual styles.** Switch between Margin Notes, Research Lab,
+  and Field Journal; style, light/dark theme, and serif/sans preferences persist
+  independently. [See the style gallery](docs/STYLE_GALLERY.md).
 
 | Literature matrix | Quote feed | Paper detail |
 | --- | --- | --- |
@@ -188,7 +190,7 @@ npm run typecheck    # strict TypeScript, no emit
 npm run test         # 31 Vitest tests (storage, citations, extraction, API)
 npm run build        # typecheck + production bundle
 npm run start        # serve dist + API in production mode
-npm run smoke        # 9 headless-browser assertions (server must be running)
+npm run smoke        # 11 headless-browser assertions (server must be running)
 npm run seed         # ensure data dirs + CSVs exist
 ```
 

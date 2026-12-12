@@ -12,9 +12,9 @@
 | --- | --- | --- |
 | Strict typecheck | `npm run typecheck` | clean |
 | Unit/integration (Vitest) | `npm test` | **31 / 31 passing** |
-| Production build | `npm run build` | Vite 5.4.21, 1600 modules, 246 KB JS / 34.7 KB CSS |
-| Browser smoke (Chrome CDP) | `npm run smoke` | **9 / 9 assertions passing** |
-| Pages demo smoke | `QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke` | **10 / 10 assertions passing** |
+| Production build | `npm run build` | Vite 5.4.21, 1606 modules, 272.60 KB JS / 54.43 KB CSS |
+| Browser smoke (Chrome CDP) | `npm run smoke` | **11 / 11 assertions passing** |
+| Pages demo smoke | `QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke` | **12 / 12 assertions passing** |
 
 ### Vitest breakdown
 
@@ -35,14 +35,16 @@
 dedicated DevTools port. It drives the real UI and cleans up by DOI.
 
 1. Papers view renders the seeded library.
-2. Global search narrows to the jagged-frontier paper.
-3. Add-paper modal saves and closes.
-4. Quote editor saves and renders the quote in the detail drawer.
-5. Detail drawer exposes APA, IEEE, and BibTeX citations.
-6. Quotes feed includes the new quote.
-7. Literature matrix lists the new paper with methodology.
-8. Delete removes the paper and returns to the library.
-9. Cleanup leaves the library at its baseline size.
+2. Style selector changes between designs and persists the choice.
+3. All three designs appear in the selector.
+4. Global search narrows to the jagged-frontier paper.
+5. Add-paper modal saves and closes.
+6. Quote editor saves and renders the quote in the detail drawer.
+7. Detail drawer exposes APA, IEEE, and BibTeX citations.
+8. Quotes feed includes the new quote.
+9. Literature matrix lists the new paper with methodology.
+10. Delete removes the paper and returns to the library.
+11. Cleanup leaves the library at its baseline size.
 
 Run it against a production server:
 
@@ -98,6 +100,7 @@ QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke
 - [x] Synthesis export (selection bar and sidebar) downloads Markdown.
 - [x] Light/dark toggle persists after reload.
 - [x] Serif/sans reading toggle persists.
+- [x] Margin Notes / Research Lab / Field Journal styles switch and persist independently.
 - [x] Deep links `?view=quotes`, `?view=matrix`, `?paper=<id>` work.
 - [x] Keyboard: `/`, `n`, `Esc`.
 - [x] Mobile drawer opens/closes at <1024 px.
@@ -120,6 +123,10 @@ QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke
 | `docs/screenshot-detail.png` | 1440×1300, paper detail drawer |
 | `docs/screenshot-1280x720.png` | 1280×720 responsive check |
 | `docs/screenshot-dark.png` | 1440×900, dark mode |
+| `docs/screenshot-margin-notes.png` | 1440×1000, Margin Notes style |
+| `docs/screenshot-research-lab.png` | 1440×1000, Research Lab style |
+| `docs/screenshot-field-journal.png` | 1440×1000, Field Journal style |
+| `docs/STYLE_GALLERY.md` | Style descriptions and screenshots |
 
 ## Known limitations
 

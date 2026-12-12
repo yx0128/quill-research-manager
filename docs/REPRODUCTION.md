@@ -46,7 +46,7 @@ Configs: `tsconfig.json` (single project, `noEmit`, strict, includes `src`, `ser
 `shared`, `vite.config.ts`, `vitest.config.ts`), `vite.config.ts` (React plugin,
 proxy `/api` → `http://127.0.0.1:4318`, port 5173), `tailwind.config.js`
 (`darkMode: 'class'`, CSS-variable colors, `font-ui`/`font-reading`), `postcss.config.js`,
-`index.html` (inline theme/font bootstrap script), `public/quill.svg`,
+`index.html` (inline style/theme/font bootstrap script), `public/quill.svg`,
 `.gitignore`, `.editorconfig`, `.nvmrc`.
 
 ## 2. Shared contract
@@ -160,8 +160,8 @@ Order that minimizes rework:
    “Save anyway”.
 9. `PaperDetail` — fetch citations, edit metadata/takeaway/notes, quote editor,
    copy buttons, delete confirmation.
-10. `App.tsx` — snapshot, Fuse, filters, selection, exports, theme/font, deep links,
-    toasts, mobile drawer.
+10. `App.tsx` — snapshot, Fuse, filters, selection, exports, three design styles,
+    theme/font preferences, deep links, toasts, mobile drawer.
 11. `src/main.tsx`.
 
 Use `useCallback` for `notify` and refresh callbacks to avoid re-triggering the
@@ -178,7 +178,7 @@ npm run typecheck
 npm test                       # 31
 npm run build
 NODE_ENV=production npm start  # background
-npm run smoke                  # 9/9
+npm run smoke                  # 11/11
 ```
 
 Then screenshots with Chrome headless (mock keychain, throwaway profile):
@@ -255,7 +255,7 @@ git -c credential.helper= \
 ```bash
 npm run build:pages          # VITE_STATIC_DEMO=true, base /quill-research-manager/
 npm run preview:pages        # http://localhost:4173/quill-research-manager/
-QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke   # 10/10
+QUILL_URL=http://localhost:4173/quill-research-manager/ npm run smoke   # 12/12
 ```
 
 Enable Pages with GitHub Actions as the source:
@@ -312,7 +312,7 @@ Package the process as `quill-research-manager-builder`:
 
 - [ ] App repo public, default branch `main`, working tree clean.
 - [ ] CI green (typecheck + 31 tests + build).
-- [ ] Browser smoke 9/9 against the production build.
+- [ ] Browser smoke 11/11 against the production build.
 - [ ] Screenshots current; README links resolve.
 - [ ] STATE.md filled with measured metrics; credits present.
 - [ ] Skill installed locally and published to a second repo.

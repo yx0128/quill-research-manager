@@ -10,7 +10,7 @@ NODE_ENV=production npm start &
 npm run smoke
 ```
 
-Expected: typecheck clean; 31 Vitest tests; production bundle; 9/9 browser checks.
+Expected: typecheck clean; 31 Vitest tests; production bundle; 11/11 local and 12/12 static browser checks.
 
 ## Vitest suites
 
@@ -23,17 +23,19 @@ Expected: typecheck clean; 31 Vitest tests; production bundle; 9/9 browser check
 
 Test isolation: `mkdtemp` per test + `rm`; no writes to `data/`.
 
-## Browser smoke (9)
+## Browser smoke (11 local / 12 static)
 
 1. seeded library renders;
-2. search narrows to one paper;
-3. add modal saves/closes;
-4. quote editor saves and renders;
-5. APA/IEEE/BibTeX visible;
-6. quotes feed includes new quote;
-7. matrix lists new paper + methodology;
-8. delete removes paper;
-9. cleanup restores baseline.
+2. design selector switches and persists all styles;
+3. all three styles appear in the selector;
+4. search narrows to one paper;
+5. add modal saves/closes;
+6. quote editor saves and renders;
+7. APA/IEEE/BibTeX visible;
+8. quotes feed includes new quote;
+9. matrix lists new paper + methodology;
+10. delete removes paper;
+11. cleanup restores baseline (static demo adds one persistence check).
 
 Launch Chrome with a temp profile, an ephemeral DevTools port, and
 `--password-store=basic --use-mock-keychain`. Never connect to a pre-existing
@@ -48,7 +50,7 @@ and yield before submit.
 - [ ] Restart → identical library; hand edit → reflected after restart.
 - [ ] Facets compose; clear works; search highlights.
 - [ ] Citations copy; CSV/BibTeX/synthesis download.
-- [ ] Theme/font persist; deep links work; `/`, `n`, `Esc`.
+- [ ] Style, theme, and reading-font preferences persist independently; deep links and `/`, `n`, `Esc` work.
 - [ ] 1440×900, 1280×720, mobile drawer.
 - [ ] No console errors.
 

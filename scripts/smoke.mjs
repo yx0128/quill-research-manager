@@ -244,6 +244,36 @@ try {
     (await evaluate(`document.querySelectorAll('article').length`)) === baseline,
   );
 
+  await run(`
+    const picker = document.querySelector('select[aria-label="Choose design style"]');
+    window.__q.select(picker, 'lab');
+    await window.__q.wait(
+      () => document.documentElement.dataset.designStyle === 'lab',
+      'Research Lab style',
+    );
+    await window.__q.wait(
+      () => localStorage.getItem('quill-design-style') === 'lab',
+      'saved design preference',
+    );
+    window.__q.select(picker, 'margin');
+    await window.__q.wait(
+      () => document.documentElement.dataset.designStyle === 'margin',
+      'Margin Notes style',
+    );
+  `);
+  check(
+    'design selector switches styles and persists the preference',
+    await evaluate(
+      `document.documentElement.dataset.designStyle === 'margin' && localStorage.getItem('quill-design-style') === 'margin'`,
+    ),
+  );
+  check(
+    'all three design choices are available',
+    (await evaluate(
+      `['margin', 'lab', 'journal'].every((value) => [...document.querySelectorAll('select[aria-label="Choose design style"] option')].some((option) => option.value === value))`,
+    )),
+  );
+
   // Global search
   await run(`
     const input = document.querySelector('input[aria-label="Global search"]');

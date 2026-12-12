@@ -1,30 +1,34 @@
 # Design system
 
-Quill is an **editorial research desk**: a deep evergreen navigation rail anchors
-a bright, cool-mint workspace. Oversized serif display type gives the library a
-quiet, bookish voice; sea-glass green marks actions and research structure. The
-interface should feel considered without competing with the papers.
+Quill offers three selectable design systems. The style selector lives in the top
+bar; its choice persists independently of light/dark mode and the serif/sans reading
+toggle. The designs change typography, palette, and navigation/card layout—not the
+underlying research data or workflows.
+
+| Style | Visual character | Layout |
+| --- | --- | --- |
+| **Margin Notes** | Ivory, ink, and restrained terracotta; oversized editorial serif. | Horizontal masthead, generous two-column paper collection, print-like cards. |
+| **Research Lab** | Graphite, steel, and signal amber; heavy sans display and compact labels. | Narrow icon rail, dense instrument-panel cards, high-contrast hierarchy. |
+| **Field Journal** | Parchment, pencil blue, and ruled-paper texture; italic book serif. | Notebook sidebar, lined surfaces, annotated reading cards. |
 
 ## Palette
 
-CSS variables live in `src/index.css`; Tailwind exposes them as `bg-paper`,
-`text-ink`, and related tokens (`tailwind.config.js` maps RGB channels).
+CSS variables live in `src/index.css`; Tailwind exposes the active style's tokens
+as `bg-paper`, `text-ink`, and related utilities (`tailwind.config.js` maps RGB
+channels). `html[data-design-style]` selects the palette; `html.dark` selects its
+dark counterpart.
 
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `--paper` | `#F2F7F4` | `#0D1918` | Workspace canvas |
-| `--surface` | `#FFFFFF` | `#142321` | Cards, fields, overlays |
-| `--raised` | `#EDF3EF` | `#1B2F2B` | Quiet fills, hover, code |
-| `--ink` | `#142723` | `#E6F1EC` | Primary text |
-| `--muted` | `#536962` | `#A3B7AE` | Secondary text |
-| `--faint` | `#80938B` | `#7A9288` | Metadata, placeholders, icons |
-| `--line` | `#DAE5DF` | `#2F453E` | Borders and hairlines |
-| `--accent` | `#187663` | `#68D2B0` | Actions, links, active controls |
-| `--accent-soft` | `#E1F3EB` | `#1B3A30` | Selected chips and subtle emphasis |
-| `--sage` | `#C9AB69` | `#E1BE68` | Search highlights |
+| Token | Margin Notes | Research Lab | Field Journal | Use |
+| --- | --- | --- | --- | --- |
+| `--paper` | `#FAF8F3` | `#F5F7FA` | `#F0EADC` | Workspace canvas |
+| `--surface` | `#FFFDF9` | `#FFFFFF` | `#FBF6E9` | Cards and fields |
+| `--ink` | `#25251F` | `#191F28` | `#352D24` | Primary text |
+| `--accent` | `#B34F38` | `#C0891B` | `#476B83` | Actions and active states |
 
-The desktop sidebar uses a dedicated evergreen gradient (`#173B34` → `#0D2422`)
-with mint active states. Status colors remain additive and always include text:
+Dark mode supplies corresponding low-glare variants for all three styles. Status
+colors remain additive and always include text:
 
 | Status | Light | Dark |
 | --- | --- | --- |
@@ -48,6 +52,8 @@ labels; meaning is never encoded by color alone.
   blockquotes, and matrix takeaways.
 - **Serif/sans toggle:** `.sans-reading` on `<html>` maps the reading stack to the UI
   stack. The preference persists in `localStorage` (`quill-font`); default is serif.
+- **Style selector:** `quill-design-style` stores `margin`, `lab`, or `journal` in
+  localStorage. The selection applies immediately and survives reloads.
 - **Hierarchy:** responsive 32–51 px library title; 28–39 px view titles; 18–19 px
   paper-card titles; 13–15 px reading text; 10–12 px metadata.
 - **Line length:** quote feed is capped at `max-w-4xl`; detail body remains a
@@ -57,8 +63,8 @@ No web fonts are downloaded. Platform fonts preserve speed, privacy, and offline
 
 ## Layout
 
-- **App shell:** `h-screen`; 276 px evergreen navigation rail on desktop and a
-  scrollable content column.
+- **App shell:** `h-screen`; each design has its own responsive navigation treatment
+  and a scrollable content column.
 - **Top bar:** 72 px, sticky, translucent surface. Global search is primary; URL/DOI
   quick-add and theme controls remain close at hand.
 - **Filter rail:** separate, lightly blurred strip with status chips and compact
@@ -82,15 +88,15 @@ stronger elevation.
 | Component | Notes |
 | --- | --- |
 | `.btn` | 13 px semibold, rounded, clear hover/focus state. |
-| `.btn-primary` | Sea-glass fill; evergreen rail uses a mint variant for contrast. |
+| `.btn-primary` | Uses the active style's accent; navigation contrast is adjusted per style. |
 | `.btn-ghost` | Quiet icon/text action with a visible hover surface. |
 | `.input` | Rounded field with a high-contrast accent focus ring. |
 | `.label` | Compact uppercase label with generous letter spacing. |
 | `.card` | White/dark surface, fine border, soft depth. |
-| `.library-hero` | Editorial introduction with a subtle circular line motif. |
+| `.library-hero` | Style-aware editorial intro and library overview. |
 | `.library-stat` | Four quick-glance counts; two-column layout on phones. |
 | `.paper-card` | Structured source card with a colored status edge. |
-| `.nav-item` | Evergreen navigation row; active state uses a mint indicator. |
+| `.nav-item` | Style-aware navigation row and active state. |
 | `.tag` | Compact labeled status, role, and methodology badge. |
 | `.skeleton` | Pulsing raised block for loading cards. |
 
@@ -119,8 +125,8 @@ Shared primitives: `Modal` (Escape, backdrop click, body scroll lock), `ToastSta
   information.
 - Escape closes editors before the detail drawer; `/` focuses search and `n` focuses
   quick-add when the user is not typing.
-- The first visit respects `prefers-color-scheme`; theme and reading-font choices
-  persist.
+- The first visit respects `prefers-color-scheme`; design style, theme, and reading
+  font persist independently.
 - Motion is brief and nonessential; no autoplay or looping animations.
 
 ## Responsive checks

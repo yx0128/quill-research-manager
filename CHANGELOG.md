@@ -8,10 +8,10 @@ All notable changes to Quill are documented here. The format follows
 
 ### Changed
 
-- Refreshed the workspace with evergreen navigation, a cool mint canvas, an editorial
-  library hero, overview metrics, and redesigned source cards.
-- Updated the Quotes Feed, Literature Matrix, dark theme, and project screenshots to
-  match the new visual system.
+- Added three persistent visual systems—Margin Notes, Research Lab, and Field
+  Journal—with distinct typography, palettes, navigation, and paper-card treatments.
+- Kept style selection independent from light/dark mode and the serif/sans reading
+  control; refreshed Quotes Feed, Literature Matrix, and project screenshots.
 
 ## [1.0.0] — 2026-12-09
 
@@ -35,7 +35,7 @@ All notable changes to Quill are documented here. The format follows
 - Light/dark theme and serif/sans reading font, persisted in localStorage.
 - Deep links for `?view=` and `?paper=`, keyboard shortcuts (`/`, `n`, `Esc`).
 - Three realistic seed papers with nine quotes.
-- 31 Vitest tests and a 9-assertion zero-dependency Chrome smoke test.
+- 31 Vitest tests and an 11-assertion zero-dependency Chrome smoke test.
 - Professional documentation set, CI workflow, issue/PR templates, screenshots,
   and a reusable builder skill published separately.
 - Static GitHub Pages demo (`VITE_STATIC_DEMO`) with browser persistence,

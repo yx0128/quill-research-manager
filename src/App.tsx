@@ -12,6 +12,7 @@ import {
   type Filters,
 } from './lib/filters';
 import { copyText, matchesQuery } from './lib/format';
+import { readDesignStyle, type DesignStyle } from './lib/design';
 import { Sidebar, type View } from './components/Sidebar';
 import { TopBar } from './components/TopBar';
 import { FilterBar } from './components/FilterBar';
@@ -68,6 +69,7 @@ export default function App() {
 
   const [theme, setTheme] = useState<Theme>(readTheme);
   const [readingFont, setReadingFont] = useState<ReadingFont>(readFont);
+  const [designStyle, setDesignStyle] = useState<DesignStyle>(readDesignStyle);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
   const toastId = useRef(0);
   const mainRef = useRef<HTMLElement>(null);
@@ -111,6 +113,11 @@ export default function App() {
     document.documentElement.classList.toggle('sans-reading', readingFont === 'sans');
     localStorage.setItem('quill-font', readingFont);
   }, [readingFont]);
+
+  useEffect(() => {
+    document.documentElement.dataset.designStyle = designStyle;
+    localStorage.setItem('quill-design-style', designStyle);
+  }, [designStyle]);
 
   useEffect(() => {
     mainRef.current?.scrollTo({ top: 0 });
@@ -303,6 +310,8 @@ export default function App() {
           quickAddBusy={quickBusy}
           theme={theme}
           onToggleTheme={toggleTheme}
+          designStyle={designStyle}
+          onDesignStyleChange={setDesignStyle}
           onOpenMenu={() => setMobileNav(true)}
         />
 

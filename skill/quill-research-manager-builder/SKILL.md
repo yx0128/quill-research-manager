@@ -34,8 +34,8 @@ Leave behind:
 5. Quote CRUD with page/section, role tag, keywords, formatted citation copy.
 6. APA 7 / IEEE / BibTeX, bulk `.bib`, synthesis `.md`, CSV downloads.
 7. Fuzzy global search + faceted filters + Papers / Quotes Feed / Literature Matrix.
-8. Light/dark, serif/sans, desktop-first, accessible, keyboard shortcuts.
-9. 30+ Vitest tests and a 9+ assertion headless-browser smoke test.
+8. Three persisted design styles (Margin Notes, Research Lab, Field Journal), independent light/dark and serif/sans preferences, desktop-first accessibility, and keyboard shortcuts.
+9. 30+ Vitest tests and an 11-assertion local / 12-assertion static-demo browser smoke test.
 10. README, AGENTS handoff, product spec, architecture, data format, API, design
     system, QA, reproduction, state format, contributing/security/conduct/changelog,
     CI, templates, screenshots.
@@ -185,8 +185,9 @@ extraction requests in dev.
 
 UI notes that worked:
 
-- Cool mist canvas (`#F2F7F4`), evergreen navigation (`#173B34`), sea-glass accents,
-  serif editorial titles, and a concise overview-stat strip above source cards.
+- Offer selectable visual systems rather than palette-only variations: Margin Notes (editorial masthead),
+  Research Lab (compact instrument rail), and Field Journal (ruled-paper reading layout). Keep the style
+  preference separate from dark mode, the reading-font toggle, and all paper data.
 - One primary action per surface; read-first detail with click-to-edit blocks.
 - Role colors: accent/emerald/sky/amber/violet.
 - Three paper columns at ≥1280 px; quote feed capped at ~896 px.
@@ -199,7 +200,7 @@ npm run typecheck
 npm test                    # 31
 npm run build
 NODE_ENV=production npm start &
-npm run smoke               # 9/9
+npm run smoke               # 11/11 local; 12/12 static demo
 ```
 
 The smoke test must use a throwaway Chrome profile + `--password-store=basic

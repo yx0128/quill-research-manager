@@ -44,13 +44,13 @@ generation or billed tokens.
 | Project path | `~/Projects/quill-research-manager` |
 | Session ID | `ses_d97ad9193ffer8UDR2IN1p6IyQ` |
 | Session started | **2026-12-12 03:36:02 UTC** (`2026-12-12 14:36:02 AEDT`) |
-| Snapshot time | **2026-12-12 04:01:30 UTC** (`2026-12-12 15:01:30 AEDT`); after UI refresh and local QA |
-| Wall-clock elapsed | **25 min 28 s** (session start → snapshot) |
+| Snapshot time | **2026-12-12 05:09:46 UTC** (`2026-12-12 16:09:46 AEDT`); after style selector and local QA |
+| Wall-clock elapsed | **1 h 33 min 44 s** (session start → snapshot) |
 | OpenCode | **2.5.1** |
 | Provider / model | **`opencode-go` / `gpt-6-luna`** |
-| Input / output / reasoning / cache read / cache write | **417 / 38,546 / 52,370 / 17,162,551 / 223,499** |
-| Raw token total / provider cost | **17,477,383 / $0.000000 USD** at this snapshot |
-| Combined raw tokens across original build + this session | **34,597,312** at this snapshot |
+| Input / output / reasoning / cache read / cache write | **750 / 88,564 / 105,123 / 53,166,989 / 402,222** |
+| Raw token total / provider cost | **53,763,648 / $0.000000 USD** at this snapshot |
+| Combined raw tokens across original build + this session | **70,883,577** at this snapshot |
 | App repository | <https://github.com/yx0128/quill-research-manager> |
 | Skill backup | <https://github.com/yx0128/quill-skill> |
 | Release | [v1.0.0](https://github.com/yx0128/quill-research-manager/releases/tag/v1.0.0) |
@@ -58,12 +58,11 @@ generation or billed tokens.
 
 This session created a separate project folder and GitHub repository from the
 existing tested implementation, updated repository and Pages paths, refreshed
-reproduction notes, and published the v1.0.0 release. It then redesigned the
-workspace with an evergreen navigation rail, mint-and-ink palette, editorial
-library hero, overview metrics, and updated Papers/Quotes/Matrix/detail screens.
-Screenshots and the design-system docs were refreshed, and the reusable skill was
-updated to match. Reusing the matching implementation avoided rebuilding the same
-app and reduced unnecessary work.
+reproduction notes, and published the v1.0.0 release. It redesigned the workspace,
+then added a persistent selector for three independently styled layouts—Margin
+Notes, Research Lab, and Field Journal—without changing research data or its
+Markdown/CSV storage. Screenshots, QA and handoff docs, and the reusable skill were
+updated. Reusing the matching implementation avoided rebuilding the same app.
 
 ### Current session token accounting
 
@@ -74,27 +73,27 @@ includes cache reads.
 
 | Bucket | Tokens |
 | --- | ---: |
-| Input | 417 |
-| Output | 38,546 |
-| Reasoning | 52,370 |
-| Cache read | 17,162,551 |
-| Cache write | 223,499 |
-| **Raw total** | **17,477,383** |
+| Input | 750 |
+| Output | 88,564 |
+| Reasoning | 105,123 |
+| Cache read | 53,166,989 |
+| Cache write | 402,222 |
+| **Raw total** | **53,763,648** |
 | Provider-reported cost | $0.000000 USD at this snapshot |
-| Combined raw total (original + current session) | 34,597,312 |
+| Combined raw total (original + current session) | 70,883,577 |
 
 ### Verification in this project copy
 
 - `npm run typecheck` — clean.
 - `npm test` — 31 / 31 passing.
-- `npm run build` — production build succeeded (270.61 KB JS, 43.10 KB CSS).
-- `QUILL_URL=http://127.0.0.1:4322 node scripts/smoke.mjs` — 9 / 9 passing.
-- `npm run build:pages` — static build succeeded (290.73 KB JS) with this repo's
+- `npm run build` — production build succeeded (272.60 KB JS, 54.43 KB CSS).
+- `QUILL_URL=http://127.0.0.1:4326 node scripts/smoke.mjs` — 11 / 11 passing.
+- `npm run build:pages` — static build succeeded (292.71 KB JS) with this repo's
   base path.
-- `QUILL_URL=http://127.0.0.1:4175/quill-research-manager/ node scripts/smoke.mjs`
-  — 10 / 10 passing.
-- Updated the papers, quotes, matrix, detail, dark-mode, Pages-demo, and 1280×720
-  screenshots.
+- `QUILL_URL=http://127.0.0.1:4176/quill-research-manager/ node scripts/smoke.mjs`
+  — 12 / 12 passing.
+- Updated the papers, quotes, matrix, detail, dark-mode, Pages-demo, 1280×720, and
+  all three design-gallery screenshots.
 
 ## Reproduce session metrics
 
@@ -115,8 +114,8 @@ WHERE id='ses_d97ad9193ffer8UDR2IN1p6IyQ';"
 The row is updated as the session proceeds. Elapsed time is snapshot minus
 creation time and includes model reasoning, tool execution, dependency
 installation, tests, browser checks, and GitHub/CI time. This snapshot is after
-the visual refresh and local QA, but before pushing the UI update and its follow-up
-CI/Pages workflows. Cost is the
+the style-selector implementation and local/Pages QA, but before publishing this
+update and its follow-up CI/Pages workflows. Cost is the
 provider-reported value; zero does not establish that the work was free. Cache
 reads are included in the raw total and should not be described as fresh output.
 

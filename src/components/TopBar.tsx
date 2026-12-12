@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link2, Loader2, Menu, Moon, Search, Sun } from 'lucide-react';
+import { Link2, Loader2, Menu, Moon, Palette, Search, Sun } from 'lucide-react';
+import { DESIGN_STYLES, type DesignStyle } from '../lib/design';
 
 interface TopBarProps {
   query: string;
@@ -8,6 +9,8 @@ interface TopBarProps {
   quickAddBusy: boolean;
   theme: 'light' | 'dark';
   onToggleTheme: () => void;
+  designStyle: DesignStyle;
+  onDesignStyleChange: (style: DesignStyle) => void;
   onOpenMenu: () => void;
 }
 
@@ -18,6 +21,8 @@ export function TopBar({
   quickAddBusy,
   theme,
   onToggleTheme,
+  designStyle,
+  onDesignStyleChange,
   onOpenMenu,
 }: TopBarProps) {
   const [quickAdd, setQuickAdd] = useState('');
@@ -102,6 +107,21 @@ export function TopBar({
           Fetch
         </button>
       </form>
+
+      <label className="design-style-control" title="Choose design style">
+        <Palette size={14} aria-hidden="true" />
+        <select
+          value={designStyle}
+          onChange={(event) => onDesignStyleChange(event.target.value as DesignStyle)}
+          aria-label="Choose design style"
+        >
+          {DESIGN_STYLES.map((style) => (
+            <option key={style.id} value={style.id}>
+              {style.label}
+            </option>
+          ))}
+        </select>
+      </label>
 
       <button
         className="btn btn-ghost ml-auto p-2"

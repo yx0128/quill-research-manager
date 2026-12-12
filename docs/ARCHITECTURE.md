@@ -113,7 +113,7 @@ rewrite title case, no italics in plain-text exports.
 - `view` (`papers` | `quotes` | `matrix`), synced to `?view=`
 - `query`, `filters`, `selection`
 - `selectedId` (detail drawer), synced to `?paper=`
-- theme/font preference (localStorage)
+- design-style/theme/font preferences (localStorage; UI preferences only)
 - toasts and modal state
 
 Views receive filtered data and callbacks; they do not fetch. The detail drawer

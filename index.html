@@ -13,6 +13,9 @@
     <script>
       try {
         var theme = localStorage.getItem('quill-theme');
+        var designStyle = localStorage.getItem('quill-design-style');
+        document.documentElement.dataset.designStyle =
+          ['margin', 'lab', 'journal'].indexOf(designStyle) >= 0 ? designStyle : 'margin';
         if (theme === 'dark' || (!theme && matchMedia('(prefers-color-scheme: dark)').matches)) {
           document.documentElement.classList.add('dark');
         }
